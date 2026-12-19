@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éclat · Boutique d'accessoires</title>
+<meta name="claude:search" content="Site e-commerce d'accessoires prêt à l'emploi, sans articles. Montres, bijoux, sacs, lunettes, ceintures, panier, favoris, compte et contact. Style élégant prune, rose poudré et or.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf8,#1b1020);--ink:light-dark(#2d1633,#f8e9ec);--soft:light-dark(#fbeae6,#26172b);
+--line:light-dark(#efd8d3,#3b2742);--mute:light-dark(#6e5470,#c1a8c4);
+--main:#2d1633;--onmain:#fff4f1;--sup:#4a2a52;--onsup:#fff4f1;--acc:#d9a63f;--onacc:#2d1633;
+--hf:'Fraunces',Georgia,serif;--bf:'Manrope',system-ui,sans-serif;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--hf);font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.acc{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;border:0;background:none;border-radius:50%;position:relative}
+.ico:hover{background:var(--soft)}
+.ico svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--onacc);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+
+/* top bar */
+.top{background:var(--sup);color:var(--onsup);font-size:13.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;min-height:38px;align-items:center;flex-wrap:wrap}
+.top span{display:inline-flex;gap:6px;align-items:center}
+.top .r{display:flex;gap:18px}
+@media(max-width:700px){.top .r{display:none}.top .wrap{justify-content:center}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{font-family:var(--hf);font-size:28px;font-weight:600;text-decoration:none;letter-spacing:0;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--main);color:var(--onmain);display:grid;place-items:center;font-style:normal;font-size:18px}
+nav.main{display:flex;gap:4px;margin-inline:auto}
+nav.main a{text-decoration:none;padding:10px 14px;border-radius:var(--r);font-weight:500}
+nav.main a:hover,nav.main a.on{background:var(--soft)}
+.tools{display:flex;gap:2px;margin-left:auto}
+nav.main+.tools{margin-left:0}
+.burger{display:none}
+@media(max-width:960px){nav.main{display:none}.burger{display:inline-grid}.tools{margin-left:auto}nav.main.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 18px;margin:0}}
+.search{display:none;border-top:1px solid var(--line);padding:14px 0}
+.search.open{display:block}
+.search form{display:flex;gap:10px}
+.search input{flex:1;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.search p{margin:10px 0 0;color:var(--mute);font-size:14px}
+
+/* hero */
+.hero{background:var(--main);color:var(--onmain);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:center;min-height:min(78vh,640px);padding-block:48px}
+.hero p.lead{font-size:18px;max-width:46ch;opacity:.9}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btn{background:var(--onmain);color:var(--main);border-color:var(--onmain)}
+.hero .btn.alt{background:transparent;color:var(--onmain)}
+.hero .art svg{width:100%;height:auto;max-height:560px}
+.hero .tag{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--acc);color:var(--onacc);font-size:14px;font-weight:600;margin-bottom:18px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:36px}.hero .art{order:-1;max-width:420px;margin:0 auto}}
+
+/* perks */
+.perks{border-bottom:1px solid var(--line)}
+.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.perk{display:flex;gap:14px;align-items:center;padding:24px 18px}
+.perk+.perk{border-left:1px solid var(--line)}
+.perk svg{width:34px;height:34px;flex:none;color:var(--acc2,var(--acc))}
+.perk b{display:block}
+.perk small{color:var(--mute);font-size:14px}
+@media(max-width:900px){.perks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.perk:nth-child(3){border-left:0}.perk:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.perks .wrap{grid-template-columns:1fr}.perk+.perk{border-left:0;border-top:1px solid var(--line)}}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);max-width:56ch;margin:0}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{background:var(--soft);border-radius:var(--r);padding:26px 22px;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:190px;border:1.5px solid transparent;transition:border-color .2s,transform .2s;text-align:start;color:inherit}
+.cat:hover{border-color:var(--ink);transform:translateY(-3px)}
+.cat .ci{width:64px;height:64px;border-radius:50%;background:var(--main);color:var(--onmain);display:grid;place-items:center}
+.cat .ci svg{width:34px;height:34px}
+.cat h3{margin:auto 0 0}
+.cat small{color:var(--mute)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* shop */
+.shop{background:var(--soft)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.bar select,.bar input{min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.bar .count{margin-left:auto;color:var(--mute);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/5;background:var(--line);display:grid;place-items:center;color:var(--mute)}
+.card .bd{padding:14px 16px 18px}
+.card .pr{font-weight:700}
+.empty{background:var(--bg);border:2px dashed var(--line);border-radius:var(--r);padding:56px 24px;text-align:center;display:grid;justify-items:center;gap:6px}
+.empty svg{width:72px;height:72px;color:var(--mute);margin-bottom:8px}
+.empty p{color:var(--mute);max-width:48ch}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about .blk{background:var(--sup);color:var(--onsup);border-radius:var(--r);padding:clamp(28px,4vw,48px);display:grid;gap:22px}
+.about .blk div{display:flex;gap:16px;align-items:start}
+.about .blk b{font-family:var(--hf);font-size:22px;display:block}
+.about .blk svg{width:30px;height:30px;flex:none;color:var(--acc)}
+@media(max-width:800px){.about .wrap{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step b{display:block;font-family:var(--hf);font-size:20px;margin-bottom:6px}
+.step b::before{counter-increment:s;content:counter(s) ". ";color:var(--acc2,var(--acc))}
+.step p{color:var(--mute);margin:0}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-right:40px}
+@media(max-width:800px){.faq .wrap{grid-template-columns:1fr}}
+
+/* newsletter */
+.news{background:var(--acc);color:var(--onacc)}
+.news .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.news form{display:flex;gap:10px;flex:1;max-width:520px;flex-wrap:wrap}
+.news input{flex:1 1 220px;min-height:52px;padding:0 18px;border:0;border-radius:var(--r);background:#fff;color:#111}
+.news .btn{background:var(--onacc);color:var(--acc);border-color:var(--onacc)}
+.news h2{margin:0 0 6px}
+.news p{margin:0}
+.note{font-size:14px;margin-top:8px;flex-basis:100%;min-height:1.4em}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.info{display:grid;gap:18px;align-content:start}
+.info div{display:flex;gap:14px}
+.info svg{width:24px;height:24px;flex:none;color:var(--acc2,var(--acc));margin-top:3px}
+.info b{display:block}
+.info span{color:var(--mute)}
+form.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.cf label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form.cf .full{grid-column:1/-1}
+form.cf input,form.cf textarea,form.cf select{min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);font-weight:400}
+form.cf textarea{min-height:140px;resize:vertical}
+@media(max-width:800px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){form.cf{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--sup);color:var(--onsup);padding:64px 0 0}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 14px;font-size:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer ul a{text-decoration:none;opacity:.82}
+footer ul a:hover{opacity:1;text-decoration:underline}
+footer .logo{margin-bottom:14px}
+footer p{opacity:.82;max-width:36ch}
+.soc{display:flex;gap:8px}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:.85}
+.soc svg{width:18px;height:18px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pay span{border:1px solid currentColor;border-radius:6px;padding:4px 10px;font-size:13px;opacity:.8}
+.legal{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);margin-top:48px;padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:.8}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fg{grid-template-columns:1fr}}
+
+/* drawer + modal */
+.veil{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:70;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{margin:0}
+.drawer .db{flex:1;overflow:auto;padding:24px 20px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px}
+.drawer .db svg{width:80px;height:80px;color:var(--mute)}
+.drawer .db p{color:var(--mute)}
+.drawer .df{border-top:1px solid var(--line);padding:18px 20px;display:grid;gap:12px}
+.drawer .df div{display:flex;justify-content:space-between}
+.drawer .df .btn[disabled]{opacity:.4;cursor:not-allowed}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--bg);border-radius:var(--r);width:min(460px,100%);padding:28px;position:relative;max-height:90vh;overflow:auto}
+.modal .x{position:absolute;top:10px;right:10px}
+.tabs{display:flex;gap:6px;margin:6px 0 20px;background:var(--soft);padding:4px;border-radius:var(--r)}
+.tabs button{flex:1;min-height:44px;border:0;background:none;border-radius:var(--r);font-weight:600}
+.tabs button.on{background:var(--bg)}
+.modal form{display:grid;gap:12px}
+.modal label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.modal input{min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);font-weight:400}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r);z-index:90;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:.25s}
+.totop.on{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--ink)}
+.hero .art svg circle:first-child{fill:#f6d6cf}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>Emballage cadeau offert sur toutes les commandes</span>
+  <div class="r"><span>☎ +216 00 000 000</span><span>Lun – Sam · 9h – 19h</span></div>
+</div></div>
+
+<header>
+  <div class="wrap hd">
+    <button class="ico burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="logo" href="#accueil"><i>É</i>Éclat</a>
+    <nav class="main" id="nav">
+      <a href="#accueil" class="on">Accueil</a>
+      <a href="#categories">Catégories</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#apropos">À propos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="ico" id="sBtn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="ico" id="aBtn" aria-label="Mon compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button class="ico" id="wBtn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg><span class="badge" id="wN">0</span></button>
+      <button class="ico" id="cBtn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="badge" id="cN">0</span></button>
+    </div>
+  </div>
+  <div class="search wrap" id="search">
+    <form id="sForm"><input id="sQ" type="search" placeholder="Rechercher une montre, un sac, des lunettes…" aria-label="Rechercher"><button class="btn">Rechercher</button></form>
+    <p id="sMsg"></p>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="accueil"><div class="wrap">
+  <div>
+    <span class="tag">Accessoires femme & homme</span>
+    <h1>Le détail qui change toute votre tenue.</h1>
+    <p class="lead">Montres, bijoux, sacs et lunettes soigneusement choisis. Un cadeau parfait, emballé avec soin et livré chez vous.</p>
+    <div class="ctas"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn alt" href="#categories">Voir les catégories</a></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 520 480" aria-hidden="true">
+<circle cx="260" cy="240" r="200" fill="#f6d6cf"/>
+<path d="M120 210c0-60 40-96 70-96s70 36 70 96" fill="none" stroke="#2d1633" stroke-width="12"/>
+<rect x="86" y="200" width="208" height="170" rx="18" fill="#2d1633"/>
+<rect x="86" y="200" width="208" height="58" rx="18" fill="#4a2a52"/>
+<rect x="172" y="244" width="36" height="28" rx="6" fill="#d9a63f"/>
+<g transform="translate(360 160)">
+<rect x="-26" y="-92" width="52" height="60" rx="10" fill="#2d1633"/>
+<rect x="-26" y="32" width="52" height="64" rx="10" fill="#2d1633"/>
+<circle r="62" fill="#d9a63f"/><circle r="50" fill="#fff8f0"/>
+<g stroke="#2d1633" stroke-width="3"><path d="M0-42v8M0 34v8M-42 0h8M34 0h8"/></g>
+<path d="M0 0V-28M0 0l18 12" stroke="#2d1633" stroke-width="5" stroke-linecap="round"/>
+<circle r="5" fill="#d9a63f"/><rect x="60" y="-8" width="10" height="16" rx="3" fill="#d9a63f"/></g>
+<g transform="translate(330 360)">
+<path d="M-90 0h180" stroke="#2d1633" stroke-width="8"/>
+<rect x="-104" y="-6" width="90" height="56" rx="26" fill="#2d1633"/><rect x="14" y="-6" width="90" height="56" rx="26" fill="#2d1633"/>
+<path d="M-84 8c10-6 26-6 34 0" stroke="#f6d6cf" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M34 8c10-6 26-6 34 0" stroke="#f6d6cf" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g fill="#d9a63f"><circle cx="122" cy="420" r="9"/><circle cx="146" cy="430" r="9"/><circle cx="172" cy="434" r="9"/><circle cx="198" cy="430" r="9"/><circle cx="222" cy="420" r="9"/></g>
+<path d="M420 70l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#d9a63f"/>
+</svg></div>
+</div></div>
+
+<div class="perks"><div class="wrap">
+  <div class="perk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h17v14H2zM19 13h6l5 5v4h-11z"/><circle cx="8" cy="24" r="3" fill="var(--bg)"/><circle cx="24" cy="24" r="3" fill="var(--bg)"/></svg><div><b>Livraison 48–72h</b><small>Partout en Tunisie</small></div></div>
+  <div class="perk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="26" height="17" rx="2"/><circle cx="16" cy="16.5" r="4"/><path d="M7 12h2M23 21h2"/></svg><div><b>Paiement à la livraison</b><small>Vous payez à la réception</small></div></div>
+  <div class="perk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12a11 11 0 1 1-1 8"/><path d="M5 5v7h7"/></svg><div><b>Retour sous 7 jours</b><small>Article non utilisé</small></div></div>
+  <div class="perk"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 4 4 7-8"/></svg><div><b>Emballage cadeau</b><small>Offert, avec carte</small></div></div>
+</div></div>
+
+<section id="categories"><div class="wrap">
+  <div class="head"><div><h2>Nos catégories</h2></div><p>Des accessoires pour chaque style et chaque occasion.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="shop" id="boutique"><div class="wrap">
+  <div class="head"><div><h2>La boutique</h2></div><p>Affinez par catégorie, pour qui, matière et prix.</p></div>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <select id="fFor" aria-label="Pour"><option>Pour : tous</option><option>Femme</option><option>Homme</option><option>Unisexe</option></select><select id="fMat" aria-label="Matière"><option>Matière : tous</option><option>Acier inoxydable</option><option>Plaqué or</option><option>Argent 925</option><option>Cuir</option><option>Tissu</option></select><select id="fPrice" aria-label="Prix"><option>Prix : tous</option><option>Moins de 30 DT</option><option>30 – 80 DT</option><option>80 – 150 DT</option><option>Plus de 150 DT</option></select>
+    <select id="sort" aria-label="Trier"><option>Nouveautés</option><option>Prix croissant</option><option>Prix décroissant</option><option>Meilleures ventes</option></select>
+    <span class="count" id="count">0 article</span>
+  </div>
+  <div id="grid"></div>
+</div></section>
+
+<section id="apropos" class="about"><div class="wrap">
+  <div>
+    <h2>L'élégance accessible</h2>
+    <p>Éclat réunit des accessoires de qualité pour sublimer chaque tenue, du quotidien aux grandes occasions.</p>
+    <p>Chaque pièce est contrôlée et emballée à la main. Besoin d'une idée cadeau ? Notre équipe vous conseille.</p>
+    <a class="btn alt" href="#contact" style="margin-top:8px">Nous contacter</a>
+  </div>
+  <div class="blk">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg><p><b>Matériaux durables</b>Acier inoxydable, argent 925, cuir véritable.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg><p><b>Idées cadeaux</b>Coffrets et emballages offerts.</p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg><p><b>Conseil personnalisé</b>Par téléphone, WhatsApp ou Instagram.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Comment commander&nbsp;?</h2></div>
+  <div class="steps">
+    <div class="step"><b>Choisissez</b><p>Parcourez les catégories et choisissez la couleur ou la finition.</p></div>
+    <div class="step"><b>Ajoutez au panier</b><p>Vérifiez votre sélection et les quantités dans le panier.</p></div>
+    <div class="step"><b>Confirmez</b><p>Indiquez votre nom, téléphone et adresse. Nous vous appelons pour confirmer.</p></div>
+    <div class="step"><b>Recevez</b><p>Livraison à domicile en 48 à 72h, paiement à la réception.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div><h2>Questions fréquentes</h2><p style="color:var(--mute)">Vous ne trouvez pas votre réponse&nbsp;? Écrivez-nous depuis la page contact.</p></div>
+  <div><details><summary>Quels sont les délais de livraison ?</summary><p>Nous livrons partout en Tunisie en 48 à 72h ouvrables. Grand Tunis : souvent en 24 à 48h.</p></details><details><summary>Combien coûte la livraison ?</summary><p>Les frais de livraison sont affichés avant la confirmation de la commande. Livraison offerte dès 150 DT d'achat.</p></details><details><summary>Comment puis-je payer ?</summary><p>Paiement en espèces à la livraison, par carte bancaire ou par virement.</p></details><details><summary>Les bijoux noircissent-ils ?</summary><p>Nos bijoux en acier inoxydable et en argent 925 ne noircissent pas. Les conseils d'entretien sont indiqués sur chaque fiche.</p></details><details><summary>Proposez-vous l'emballage cadeau ?</summary><p>Oui, chaque commande peut être emballée gratuitement, avec un petit mot personnalisé.</p></details></div>
+</div></section>
+
+<div class="news"><div class="wrap" style="padding-block:56px">
+  <div><h2>Recevez nos nouveautés en premier</h2><p>Offres privées, idées cadeaux et nouvelles collections.</p></div>
+  <form id="nForm"><input id="nEmail" type="email" required placeholder="Votre adresse e-mail" aria-label="E-mail"><button class="btn">S'inscrire</button><div class="note" id="nNote"></div></form>
+</div></div>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="info">
+    <h2>Contactez-nous</h2>
+    <p style="color:var(--mute)">Une question sur une commande, une taille ou un produit&nbsp;? Notre équipe vous répond rapidement.</p>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><p><b>Adresse</b><span>Votre adresse, Ville, Tunisie</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><p><b>Téléphone / WhatsApp</b><span>+216 00 000 000</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><p><b>E-mail</b><span>contact@eclat.tn</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Horaires</b><span>Lundi – Samedi, 9h – 19h</span></p></div>
+  </div>
+  <form class="cf" id="cForm">
+    <label>Nom complet<input id="cName" required autocomplete="name"></label>
+    <label>Téléphone<input id="cTel" type="tel" required autocomplete="tel"></label>
+    <label class="full">E-mail<input id="cMail" type="email" autocomplete="email"></label>
+    <label class="full">Sujet<select id="cSub"><option>Question sur un produit</option><option>Suivi de commande</option><option>Idée cadeau</option><option>Autre</option></select></label>
+    <label class="full">Message<textarea id="cMsg" required></textarea></label>
+    <div class="full"><button class="btn acc">Envoyer le message</button><div class="note" id="cNote" style="color:var(--mute)"></div></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div>
+      <a class="logo" href="#accueil"><i>É</i>Éclat</a>
+      <p>Montres, bijoux, sacs et lunettes. Livraison partout en Tunisie, emballage cadeau offert.</p>
+      <div class="soc">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.6 2 4.2 4.5 4.4v3.4c-1.6 0-3.1-.5-4.4-1.3v6.3A5.7 5.7 0 1 1 10.4 10v3.5a2.3 2.3 0 1 0 2.2 2.3V3Z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Boutique</h4><ul id="fCats"></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="#faq">Livraison</a></li><li><a href="#faq">Retours &amp; échanges</a></li><li><a href="#faq">Paiement</a></li><li><a href="#faq">Entretien des bijoux</a></li><li><a href="#contact">Nous contacter</a></li></ul></div>
+    <div><h4>Informations</h4><ul><li><a href="#apropos">À propos</a></li><li><a href="#" data-legal="cgv">Conditions générales de vente</a></li><li><a href="#" data-legal="priv">Politique de confidentialité</a></li><li><a href="#" data-legal="ment">Mentions légales</a></li></ul>
+      <div class="pay"><span>Paiement à la livraison</span><span>Carte bancaire</span><span>Virement</span></div>
+    </div>
+  </div>
+  <div class="legal"><span>© <span id="yr"></span> Éclat. Tous droits réservés.</span><span>Fait en Tunisie</span></div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dh"><h3 id="dTitle">Mon panier</h3><button class="ico" id="dClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"><div><span>Sous-total</span><b>0,000 DT</b></div><div><span>Livraison</span><span style="color:var(--mute)">Calculée à la commande</span></div><button class="btn acc" disabled>Passer la commande</button></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mBox"></div></div>
+<div class="toast" id="toast"></div>
+<button class="ico totop" id="totop" aria-label="Haut de page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script>
+{
+/* ===== Catalogue =====
+   Ajoutez vos articles ici, par exemple :
+   { nom:"Montre acier", prix:59.9, categorie:"Montres", image:"" }
+*/
+const products = [];
+
+const cats = [{"n": "Montres", "d": "Classiques, sport, connectées", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M9 6 9.5 2h5L15 6M9 18l.5 4h5l.5-4M12 9.5V12l2 1\"/></svg>"}, {"n": "Bijoux", "d": "Colliers, bracelets, bagues", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 3c0 6 3 9 6 9s6-3 6-9\"/><path d=\"m12 12-3 4 3 5 3-5z\"/></svg>"}, {"n": "Sacs", "d": "À main, bandoulière, pochettes", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M4 9h16l-1 12H5z\"/><path d=\"M8 9V7a4 4 0 0 1 8 0v2\"/></svg>"}, {"n": "Lunettes", "d": "Soleil et mode", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14h4M3 14l1-6h2M21 14l-1-6h-2\"/></svg>"}, {"n": "Ceintures", "d": "Cuir et tissu", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"2\" y=\"9\" width=\"20\" height=\"6\" rx=\"1\"/><rect x=\"7\" y=\"7.5\" width=\"6\" height=\"9\" rx=\"1\"/><path d=\"M10 12h6\"/></svg>"}, {"n": "Portefeuilles", "d": "Cartes, porte-monnaie", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M15 11h6v4h-6a2 2 0 0 1 0-4ZM3 9h14\"/></svg>"}, {"n": "Foulards & écharpes", "d": "Soie, coton, laine", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 3h12l-3 7 3 11h-4l-2-8-2 8H6l3-11z\"/></svg>"}, {"n": "Coffrets cadeaux", "d": "Prêts à offrir", "i": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"3\" y=\"9\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M2 9h20M12 9v12M12 9C9 9 7 4 10 4c2 0 2 5 2 5Zm0 0c3 0 5-5 2-5-2 0-2 5-2 5Z\"/></svg>"}];
+const $ = i => document.getElementById(i);
+const icon = n => cats.find(c => c.n === n)?.i || '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt = n => n.toFixed(3).replace('.', ',') + ' DT';
+let current = 'Tout';
+
+$('cats').innerHTML = cats.map(c => `<button class="cat" data-c="${c.n}"><span class="ci">${c.i}</span><h3>${c.n}</h3><small>${c.d}</small></button>`).join('');
+$('chips').innerHTML = ['Tout', ...cats.map(c => c.n)].map(n => `<button class="chip${n === 'Tout' ? ' on' : ''}" data-c="${n}">${n}</button>`).join('');
+$('fCats').innerHTML = cats.slice(0, 6).map(c => `<li><a href="#boutique" data-c="${c.n}">${c.n}</a></li>`).join('');
+
+const emptyIco = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22h40l-3 32H15z"/><path d="M24 26V16a8 8 0 0 1 16 0v10"/></svg>`;
+function render(){
+  const list = products.filter(p => current === 'Tout' || p.categorie === current);
+  $('count').textContent = list.length + (list.length > 1 ? ' articles' : ' article');
+  document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.c === current));
+  $('grid').innerHTML = list.length
+    ? `<div class="grid">${list.map(p => `<article class="card"><div class="ph">${icon(p.categorie)}</div><div class="bd"><small>${esc(p.categorie)}</small><h3>${esc(p.nom)}</h3><span class="pr">${dt(+p.prix)}</span></div></article>`).join('')}</div>`
+    : `<div class="empty">${emptyIco}<h3>${current === 'Tout' ? 'La boutique ouvre bientôt' : 'Aucun article dans « ' + current + ' »'}</h3><p>Nos premiers accessoires arrivent très bientôt. Contactez-nous pour être informé(e) de l'ouverture.</p><a class="btn alt" href="#contact" style="margin-top:10px">Être prévenu(e)</a></div>`;
+}
+function pick(c){ current = c; render(); $('boutique').scrollIntoView(); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-c]');
+  if (t) { e.preventDefault(); pick(t.dataset.c); }
+});
+render();
+
+/* menu */
+$('burger').onclick = () => $('nav').classList.toggle('open');
+$('nav').onclick = e => { if (e.target.tagName === 'A') $('nav').classList.remove('open'); };
+const links = [...document.querySelectorAll('nav.main a')];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+/* search */
+$('sBtn').onclick = () => { $('search').classList.toggle('open'); if ($('search').classList.contains('open')) $('sQ').focus(); };
+$('sForm').onsubmit = e => {
+  e.preventDefault();
+  const q = $('sQ').value.trim().toLowerCase();
+  const hits = products.filter(p => p.nom.toLowerCase().includes(q));
+  $('sMsg').textContent = q ? (hits.length ? hits.length + ' résultat(s) pour « ' + $('sQ').value + ' »' : 'Aucun résultat pour « ' + $('sQ').value + ' ». Le catalogue arrive bientôt.') : '';
+};
+
+/* drawer */
+const open = on => { $('drawer').classList.toggle('on', on); $('veil').classList.toggle('on', on); };
+function drawer(kind){
+  const cart = kind === 'cart';
+  $('dTitle').textContent = cart ? 'Mon panier' : 'Mes favoris';
+  $('dBody').innerHTML = cart
+    ? `${emptyIco}<h3>Votre panier est vide</h3><p>Parcourez nos catégories pour trouver votre bonheur.</p>`
+    : `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 54S12 41 8 30a12 12 0 0 1 24-8 12 12 0 0 1 24 8C52 41 32 54 32 54Z"/></svg><h3>Aucun favori</h3><p>Touchez le cœur d'un article pour le retrouver ici.</p>`;
+  $('dFoot').style.display = cart ? '' : 'none';
+  open(true);
+}
+$('cBtn').onclick = () => drawer('cart');
+$('wBtn').onclick = () => drawer('fav');
+$('dClose').onclick = () => open(false);
+$('veil').onclick = () => { open(false); modal(false); };
+
+/* modal */
+const X = `<button class="ico x" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+function modal(html){
+  $('modal').classList.toggle('on', !!html); $('veil').classList.toggle('on', !!html);
+  if (html) $('mBox').innerHTML = X + html;
+}
+$('modal').onclick = e => { if (e.target === $('modal') || e.target.closest('[data-close]')) modal(false); };
+function account(tab){
+  const login = tab !== 'reg';
+  modal(`<h2>Mon compte</h2><div class="tabs"><button data-t="log" class="${login ? 'on' : ''}">Connexion</button><button data-t="reg" class="${login ? '' : 'on'}">Créer un compte</button></div>
+  <form id="accF">${login ? '' : '<label>Nom complet<input id="aName" required></label>'}<label>E-mail<input id="aMail" type="email" required></label><label>Mot de passe<input type="password" required></label><button class="btn acc">${login ? 'Se connecter' : 'Créer mon compte'}</button><p class="note" id="aNote" style="color:var(--mute)"></p></form>`);
+  $('mBox').querySelectorAll('[data-t]').forEach(b => b.onclick = () => account(b.dataset.t));
+  $('accF').onsubmit = e => { e.preventDefault(); $('aNote').textContent = 'Les comptes clients seront activés à l\u2019ouverture de la boutique.'; };
+}
+$('aBtn').onclick = () => account('log');
+const legal = {
+  cgv: ['Conditions générales de vente', 'Les présentes conditions régissent les ventes réalisées sur Éclat. Les prix sont indiqués en dinars tunisiens (DT), toutes taxes comprises. Toute commande est confirmée par téléphone avant expédition. Le paiement s\u2019effectue à la livraison, par carte ou par virement. Les retours sont acceptés sous 7 jours pour les articles non utilisés, dans leur emballage d’origine. Pour des raisons d’hygiène, les boucles d’oreilles ne sont ni reprises ni échangées.'],
+  priv: ['Politique de confidentialité', 'Les informations que vous nous transmettez (nom, téléphone, adresse, e-mail) servent uniquement au traitement de vos commandes et à vous contacter. Elles ne sont jamais revendues. Vous pouvez demander leur modification ou leur suppression à tout moment via la page contact.'],
+  ment: ['Mentions légales', 'Raison sociale, adresse du siège, matricule fiscal et registre de commerce : à compléter. Directeur de la publication : à compléter. Hébergement : à compléter.']
+};
+document.querySelectorAll('[data-legal]').forEach(a => a.onclick = e => { e.preventDefault(); const [t, b] = legal[a.dataset.legal]; modal(`<h2>${t}</h2><p>${b}</p>`); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); modal(false); } });
+
+/* forms */
+const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 3200); };
+$('nForm').onsubmit = e => { e.preventDefault(); $('nNote').textContent = 'Merci ! L\u2019inscription sera reliée à votre outil d\u2019e-mailing à la mise en ligne.'; };
+$('cForm').onsubmit = e => { e.preventDefault(); $('cNote').textContent = 'Formulaire prêt. Il sera relié à votre boîte mail à la mise en ligne. En attendant, contactez-nous par téléphone ou WhatsApp.'; toast('Formulaire prêt à être connecté'); };
+
+/* misc */
+$('yr').textContent = new Date().getFullYear();
+addEventListener('scroll', () => $('totop').classList.toggle('on', scrollY > 700), { passive: true });
+$('totop').onclick = () => scrollTo({ top: 0 });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cForm input,#cForm textarea,#cForm select,#nEmail').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
